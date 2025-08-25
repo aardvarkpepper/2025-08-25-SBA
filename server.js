@@ -3,9 +3,11 @@ const app = express();
 const bookRoutes = require('./routes/bookRoutes');
 
 const connectMongoose = require('./db/connection');
-// const Book = require('./models/Book');
+const Product = require('./models/Product');
 // const mongoose = require('mongoose');
 // const bookData = require('./data/bookData');
+
+// Note:  Test price 0, negative.
 
 const PORT = process.env.PORT;
 
