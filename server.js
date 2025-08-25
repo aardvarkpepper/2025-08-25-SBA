@@ -2,19 +2,17 @@ const express = require('express');
 const app = express();
 const productRoutes = require('./routes/productRoutes');
 
-const connectMongoose = require('./db/connection');
+const connectMongoose = require('./config/connection');
 const Product = require('./models/Product');
-// const mongoose = require('mongoose');
-// const bookData = require('./data/bookData');
 
 // Note:  Test price 0, negative.
 
 const PORT = process.env.PORT;
 
 app.use(express.json());
-// app.use('/api/products', productRoutes)
+app.use('/api/products', productRoutes);
 
-const runTime = async () => {
+const runTime = async () => { // async so the rest of the code should run first (app.listen establishes connection) then attempt to connect to Mongoose.
   await connectMongoose();
 }
 

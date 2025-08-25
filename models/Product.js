@@ -1,14 +1,3 @@
-/**
- * https://ps-lms.vercel.app/curriculum/se/319/lesson-3
- * In models/Product.js, define a productSchema with the following fields and validation rules:
-
-category: String, required.
-inStock: Boolean, defaults to true.
-tags: An Array of Strings.
-createdAt: Date, defaults to the current date and time.
-Compile this schema into a model named Product and export it.
- */
-
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
 

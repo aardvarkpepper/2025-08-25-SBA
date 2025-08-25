@@ -16,8 +16,10 @@ const getAllProducts = async (req, res) => {
   const category = req.query.category;
   const minPrice = req.query.minPrice;
   const maxPrice = req.query.maxPrice;
-  const sortBy = req.query.sortBy.split("_")[0];
-  const sortAscOrDesc = req.query.sortBy.split("_")[1] === "desc" ? -1 : 1 // any nonsense will result in ascending order.  Could also just use 'asc' or 'desc' as those are accepted raw, but eh.
+  const sortBy = req.query.sortBy ? req.query.sortBy.split("_")[0] : null;
+  const sortAscOrDesc = req.query.sortBy ? (req.query.sortBy.split("_")[1] === "desc" ? -1 : 1 ) : null;
+  // any nonsense will result in ascending order.  Could also just use 'asc' or 'desc' as those are accepted raw, but eh.
+  // Remember, the query parameters are 'limit' and 'page', not pageIn or limitIn.
   const pageIn = req.query.page ? Math.round(Number(req.query.page)) : 0;
   const limitIn = req.query.limit ? Math.round(Number(req.query.limit)) : 0;
   const page = pageIn ? pageIn : 1;
@@ -25,23 +27,25 @@ const getAllProducts = async (req, res) => {
 
   const customFilter = () => {
     const returnObject = {};
+    const priceFilterObject = {};
     if (category) {
       returnObject.category = category;
       nullReturn = false;
+    };
+    if (minPrice || maxPrice) {
+      returnObject.price = priceFilterObject;
     }
     if (minPrice) {
-      returnObject.$gte = minPrice;
-      nullReturn = false;
-    };
+      priceFilterObject.$gte = minPrice;
+    }
     if (maxPrice) {
-      returnObject.$lte = maxPrice;
-      nullReturn = false;
+      priceFilterObject.$lte = maxPrice;
     }
     return returnObject; // If none of the 'if' are true, then returns {} which is 'all' fields.
   };
 
   Product.find(customFilter())
-    .sort(sortBy ? { sortBy: sortAscOrDesc } : {})
+    .sort(sortBy ? { [sortBy]: sortAscOrDesc } : {})
     .skip((page - 1) * limit)
     .limit(limit)
     .then(allProducts => {
