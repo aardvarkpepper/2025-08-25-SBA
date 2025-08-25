@@ -1,8 +1,24 @@
 ## Reflection
 
-Ensure your application is fully functional and structured as described.
-Test all your endpoints thoroughly using an API client like Postman or Insomnia. Pay special attention to the advanced query endpoint, testing various combinations of filters, sorting, and pagination.
-Submit a link to your completed GitHub repository. Ensure your .env file and node_modules directory are not included.
+Everything worked when testing on Postman, including using both minimum price and maximum price at the same time, multiple queries and such.
+
+I'd like to have done a bit more testing on stuff like error handling when submitting invalid data (negative price), but validation was written consistently with documentation and I'm short on time this week.  So, eh.
+
+Would be useful sometime to review
+
+https://mongoosejs.com/docs/guide.html#indexes
+
+for O(log n) filters similar to SQL column indices.  Short on time, and outside scope of this assignment.
+
+Stuck points - well really, it's mostly a clone of Lab 2, with a bit of Lesson 5 splashed in, and using much earlier material on Javascript object references, maybe some other things.  Can't remember my process too much, but I don't recall any particular difficulties - some faulty logic quickly solved by looking through code.
+
+## Setup
+
+In active directory,
+npm init -y
+npm i express mongoose dotenv
+
+then set up .gitignore with node_modules/ and .env, with values for MONGO_URI and PORT.
 
 ## Resources
 
