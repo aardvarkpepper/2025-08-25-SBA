@@ -1,5 +1,16 @@
 /**
- * In your config/connection.js file, establish a connection to your MongoDB Atlas database using Mongoose.
-Handle both successful connections and connection errors gracefully by logging appropriate messages to the console.
-Execute this connection logic from server.js.
+Alternatively, this 'connection' folder may be 'db'.
  */
+
+const mongoose = require('mongoose');
+require('dotenv').config();
+
+const uri = process.env.MONGO_URI;
+
+const connectMongoose = async () => {
+  await mongoose.connect(uri)
+    .then(() => console.log('Successfully connected to MongoDB!'))
+    .catch(err => console.error('Connection error', err));
+}
+
+module.exports = connectMongoose;
